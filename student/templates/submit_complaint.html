@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Complaint</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* ===== Background Animation ===== */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top left, #3b2f2f, #1a120b);
+      color: #f5e7c6;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      padding-top: 60px;
+    }
+
+    /* Floating gold particles */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: radial-gradient(rgba(255, 215, 0, 0.2) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: sparkle 8s linear infinite;
+      z-index: 0;
+    }
+
+    body::after {
+      animation-delay: 4s;
+      background-size: 60px 60px;
+    }
+
+    @keyframes sparkle {
+      from { transform: translateY(0px) rotate(0deg); }
+      to { transform: translateY(-100px) rotate(360deg); }
+    }
+
+    /* ===== Card Style ===== */
+    .card {
+      background: rgba(40, 30, 20, 0.85);
+      border: 1px solid #d4af37;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+      backdrop-filter: blur(10px);
+      color: #f5e7c6;
+      transition: all 0.4s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+    }
+
+    h3 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #ffcc66;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255, 204, 102, 0.6);
+    }
+
+    .form-label {
+      color: #f9e4b7;
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #fff;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .form-control:focus {
+      background: rgba(255, 215, 0, 0.1);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+      border-color: #ffcc66;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #a67c00, #ffcc00);
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      color: #1a120b;
+      padding: 8px 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #ffcc00, #a67c00);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container mt-5">
+    <div class="card p-4 shadow-lg">
+      <div class="card-body">
+        <h3>Hostel Complaint Form</h3>
+        <form method="get" action="">
+          <div class="mb-3">
+            <label for="student_name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="student_name" name="student_name" required>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Complaint</label>
+            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Complaint</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Complaints & Replies</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f0f8ff, #e6f7ff);
+      color: #333;
+      font-family: 'Poppins', sans-serif;
+      padding: 50px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: #ffffffcc;
+      border: 1px solid #d0e2ff;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .card-header {
+      background: linear-gradient(90deg, #74ebd5, #ACB6E5);
+      border-radius: 15px 15px 0 0;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: inset 0 -1px 0 rgba(255,255,255,0.3);
+    }
+
+    .reply {
+      background: #e6fff6;
+      border-left: 5px solid #00c48c;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      animation: slideIn 0.6s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-15px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+
+    h2, h4 {
+      color: #2a2a2a;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .no-data {
+      text-align: center;
+      font-size: 18px;
+      color: #777;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center mb-4">Hello, {{ student_name }}</h2>
+    <h4 class="text-center mb-5">Your Complaints & Hostel Replies</h4>
+
+    {% if complaints %}
+      {% for c in complaints %}
+        <div class="card">
+          <div class="card-header">
+            Submitted on: {{ c.date_submitted|date:"d M Y, h:i A" }}
+          </div>
+          <div class="card-body">
+            <p><strong>Complaint:</strong> {{ c.message }}</p>
+            {% if c.reply %}
+              <div class="reply">
+                <strong>Hostel Reply:</strong> {{ c.reply }}
+              </div>
+            {% else %}
+              <p class="text-muted mt-3">⏳ No reply yet from the hostel admin.</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="no-data">No complaints found for your name.</p>
+    {% endif %}
+
+
+  </div>
+</body>
+</html>

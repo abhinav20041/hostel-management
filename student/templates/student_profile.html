@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile | Hostel Management</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== GLOBAL DARK STYLE ===== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #f5e6c8;
+      background: linear-gradient(120deg, #0d0d0d, #1a1a1a, #221b18, #1a0d0b);
+      background-size: 400% 400%;
+      animation: moveGradient 12s ease infinite;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ===== Gradient Motion Animation ===== */
+    @keyframes moveGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== Floating Pulse Glow ===== */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); }
+      50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.5); }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: rgba(20, 15, 10, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      z-index: 10;
+    }
+
+    .navbar-brand {
+      color: #FFD700 !important;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 10px rgba(255,215,0,0.3);
+    }
+
+    .nav-link {
+      color: #d2b48c !important;
+      margin-right: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #FFD700 !important;
+      text-shadow: 0 0 10px #FFD700;
+    }
+
+    /* ===== PROFILE CARD ===== */
+    .profile-card {
+      background: rgba(35, 25, 20, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      max-width: 700px;
+      margin: 130px auto;
+      padding: 45px;
+      backdrop-filter: blur(12px);
+      text-align: center;
+      animation: fadeIn 1s ease, pulseGlow 4s infinite ease-in-out;
+      transition: 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-card:hover {
+      transform: scale(1.02);
+    }
+
+    .profile-card h3 {
+      color: #FFD700;
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(255,215,0,0.3);
+    }
+
+    .profile-card p {
+      color: #e0c99d;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .profile-item {
+      margin: 15px 0;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s ease;
+    }
+
+    .profile-item:hover {
+      border-color: rgba(255,215,0,0.5);
+      background: rgba(255,215,0,0.05);
+      transform: translateX(5px);
+    }
+
+    .profile-item strong {
+      color: #FFD700;
+    }
+
+    /* ===== BUTTON ===== */
+    .btn-custom {
+      background: linear-gradient(135deg, #b8860b, #8b0000);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 35px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 15px rgba(255,215,0,0.2);
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(135deg, #8b0000, #b8860b);
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(255,215,0,0.5);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      margin-top: 70px;
+      color: rgba(255,215,0,0.6);
+      font-size: 14px;
+      z-index: 2;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"> Student Portal</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="{% url 'student_home' %}" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="{% url 'logout_view' %}" class="nav-link">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <h3> {{ student.fullname }}</h3>
+    <p>Student Profile Information</p>
+
+    <div class="profile-item"><strong>Full Name:</strong> <span>{{ student.fullname }}</span></div>
+    <div class="profile-item"><strong>Mobile No:</strong> <span>{{ student.mobile_no }}</span></div>
+    <div class="profile-item"><strong>Email:</strong> <span>{{ student.mail }}</span></div>
+    <div class="profile-item"><strong>Password:</strong> <span>{{ student.password }}</span></div>
+
+    <div class="text-center mt-4">
+      <a href="{% url 'student_home' %}" class="btn btn-custom"> Back to Dashboard</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Hostel Management System. All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
